@@ -33,4 +33,4 @@ USER appuser
 EXPOSE 8000
 
 # Mengumpulkan static files dan menjalankan Django
-CMD ["sh", "-c", ".venv/bin/python manage.py collectstatic --noinput && .venv/bin/python manage.py migrate --noinput && .venv/bin/python manage.py init_admin && .venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
+CMD ["sh", "-c", ".venv/bin/python manage.py collectstatic --noinput --upload-unhashed-files && .venv/bin/python manage.py migrate --noinput && .venv/bin/python manage.py init_admin && .venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
