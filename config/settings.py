@@ -46,6 +46,7 @@ else:
 
 # Application definition
 INSTALLED_APPS = [
+    'jazzmin',
     'cloudinary_storage',
     
     'django.contrib.admin',
@@ -55,6 +56,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # REST API
+    'rest_framework',
     'cloudinary',
 
     'core',
@@ -188,4 +191,76 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
     'SECURE': True,
     'STATICFILES_MANIFEST_ROOT': BASE_DIR / 'manifest',
+}
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Admin PCM Jebres",
+    "site_header": "PCM Jebres",
+    "site_brand": "PCM Jebres",
+    "site_logo": "core/images/Profil Muhammadiyah.webp",
+    "login_logo": "core/images/Profil Muhammadiyah.webp",
+    "site_logo_classes": "img-circle",
+    "welcome_sign": "Selamat Datang di Admin PCM Jebres",
+    "copyright": "PCM Jebres",
+
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    "order_with_respect_to": [
+    "core",
+    "publikasi",
+    "kontak",
+    "auth",
+    ],
+
+    "icons": {
+        "core": "fas fa-landmark",
+        "core.profilorganisasi": "fas fa-building",
+        "core.pimpinan": "fas fa-user-tie",
+        "core.ranting": "fas fa-sitemap",
+        "core.amalusaha": "fas fa-store",
+        "core.tautanterkait": "fas fa-link",
+        "core.majelislembaga": "fas fa-users",
+
+        "publikasi": "fas fa-newspaper",
+        "publikasi.berita": "fas fa-newspaper",
+        "publikasi.agenda": "fas fa-calendar-alt",
+        "publikasi.dokumen": "fas fa-folder-open",
+
+        "kontak": "fas fa-envelope",
+        "kontak.pesanmasuk": "fas fa-inbox",
+
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-user-shield",
+    },
+
+    "custom_css": "core/css/jazzmin_custom.css",
+    "show_ui_builder": False,
+}
+
+
+JAZZMIN_UI_TWEAKS = {
+    "navbar_small_text": False,
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+
+    "brand_colour": "navbar-primary",
+    "accent": "accent-primary",
+
+    "navbar": "navbar-white navbar-light",
+    "no_navbar_border": False,
+    "navbar_fixed": True,
+
+    "layout_boxed": False,
+    "footer_fixed": False,
+    "sidebar_fixed": True,
+
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_small_text": False,
+    "sidebar_nav_compact_style": True,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_flat_style": True,
+    "sidebar_nav_child_indent": True,
 }

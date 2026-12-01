@@ -1,0 +1,13 @@
+
+/* Mengatur ukuran logo pada halaman login Jazzmin */
+.login-logo img {
+    width: 110px !important;
+    max-width: 110px !important;
+    height: 110px !important;
+    max-height: 110px !important;
+    object-fit: contain;
+}
+
+.login-logo {
+    margin-bottom: 16px;
+}

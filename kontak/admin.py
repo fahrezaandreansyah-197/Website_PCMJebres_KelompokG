@@ -1,35 +1,46 @@
 from django.contrib import admin
 from .models import PesanMasuk
 
-# Pengaturan tampilan pesan masuk
 @admin.register(PesanMasuk)
 class PesanMasukAdmin(admin.ModelAdmin):
-    list_display = ('nama', 'email', 'subjek', 'waktu_kirim', 'sudah_dibaca')
-    search_fields = ('nama', 'email', 'subjek')
-    list_filter = ('sudah_dibaca', 'waktu_kirim')
-
-    # Pesan pengunjung hanya dapat dibaca, tidak diedit
-    readonly_fields = (
+    list_display = (
         'nama',
         'email',
         'subjek',
-        'pesan',
         'waktu_kirim',
         'sudah_dibaca',
     )
 
-    def has_add_permission(self, request):
-        return False
+    list_display_links = ('nama', 'subjek')
 
-    # Otomatis menandai pesan sudah dibaca ketika detail dibuka
-    def change_view(self, request, object_id, form_url="", extra_context=None):
-        pesan = self.get_object(request, object_id)
+    search_fields = (
+        'nama',
+        'email',
+        'subjek',
+        'pesan',
+    )
 
-        if pesan and not pesan.sudah_dibaca:
-            PesanMasuk.objects.filter(pk=pesan.pk).update(
-                sudah_dibaca=True
-            )
+    list_filter = (
+        'sudah_dibaca',
+        'waktu_kirim',
+    )
 
-        return super().change_view(
-            request, object_id, form_url, extra_context
-        )
+    ordering = ('-waktu_kirim',)
+    list_per_page = 20
+    list_editable = ('sudah_dibaca',)
+    date_hierarchy = 'waktu_kirim'
+    empty_value_display = '-'
+
+    readonly_fields = ('waktu_kirim',)
+
+    fieldsets = (
+        ('Informasi Pengirim', {
+            'fields': ('nama', 'email', 'subjek')
+        }),
+        ('Isi Pesan', {
+            'fields': ('pesan',)
+        }),
+        ('Status Pesan', {
+            'fields': ('waktu_kirim', 'sudah_dibaca')
+        }),
+    )

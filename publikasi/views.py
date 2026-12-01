@@ -3,6 +3,8 @@ from django.core.paginator import Paginator
 from django.utils import timezone
 from .models import Berita, Agenda, Dokumen
 from django.db.models import Q
+from rest_framework import generics
+from .serializers import AgendaSerializer
 
 # Menampilkan daftar berita yang sudah diterbitkan
 def daftar_berita(request):
@@ -55,3 +57,9 @@ def daftar_dokumen(request):
     return render(request, 'publikasi/unduhan.html', {
         'daftar_dokumen': dokumen,
     })
+
+class AgendaAPIView(generics.ListAPIView):
+    serializer_class = AgendaSerializer
+
+    def get_queryset(self):
+        return Agenda.objects.all().order_by('waktu_mulai')

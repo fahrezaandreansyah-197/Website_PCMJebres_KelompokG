@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('core.urls')),
     path('', include('publikasi.urls')),
     path('', include('kontak.urls')),
+    path('api/', include('publikasi.api_urls')),
 ]
 
 # Menampilkan file media untuk pengujian lokal dan Docker
